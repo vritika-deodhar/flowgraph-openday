@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>🧩 Flowchart Prediction Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ─── confetti overlay ─── -->
+<canvas id="confetti-canvas"></canvas>
+
+<div class="app">
+
+  <!-- ─── HEADER ─── -->
+  <header class="header">
+    <div class="logo">🧩 <span>Flowchart&nbsp;Game</span></div>
+    <div class="hdr-controls">
+      <div class="progress-pill">📊 <span id="progress">1 / 50</span></div>
+      <div class="score-pill">⭐ <span id="score">0</span></div>
+    </div>
+  </header>
+
+  <!-- ─── MAIN ─── -->
+  <main class="main">
+
+    <!-- left: flowchart -->
+    <section class="card flow-card">
+      <div class="card-label">Flowchart</div>
+      <div id="flow-area" class="flow-area"></div>
+    </section>
+
+    <!-- right: question panel -->
+    <section class="card question-card">
+      <div class="card-label" id="puzzle-title">Puzzle</div>
+
+      <p class="q-text" id="question">Follow the flowchart and predict the output!</p>
+
+      <!-- interactive variable inputs — filled dynamically -->
+      <div class="io-group">
+        <label class="io-label">📥 Input Variables</label>
+        <div id="var-inputs" class="var-inputs"></div>
+        <span class="io-hint">Change the values to try different inputs!</span>
+      </div>
+
+      <!-- output prediction box -->
+      <div class="io-group">
+        <label class="io-label" for="output-box">📤 Your Predicted Output</label>
+        <input type="text" id="output-box" class="io-input io-output" placeholder="Type your answer here…" spellcheck="false" autocomplete="off"/>
+      </div>
+
+      <!-- submit button -->
+      <button id="btn-submit" class="btn btn-accent btn-submit">✨ Check Answer</button>
+
+      <div id="feedback" class="feedback"></div>
+
+      <!-- countdown timer -->
+      <div class="timer-box">
+        <div class="timer-set">
+          <input type="number" id="timer-seconds-input" class="timer-input" min="5" max="600" value="60" placeholder="sec"/>
+          <span class="timer-unit">sec</span>
+        </div>
+        <div class="timer-display">
+          <span id="timer-digits">01:00</span>
+        </div>
+        <div class="timer-progress-wrap">
+          <div id="timer-progress" class="timer-progress"></div>
+        </div>
+        <div class="timer-btns">
+          <button id="timer-start" class="btn btn-sm">▶ Start</button>
+          <button id="timer-pause" class="btn btn-sm" disabled>⏸ Pause</button>
+          <button id="timer-reset" class="btn btn-sm">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- actions -->
+      <div class="action-row">
+        <button id="btn-run" class="btn btn-ghost">🔍 Show Answer</button>
+        <button id="btn-explain" class="btn btn-ghost">💡 Explain</button>
+        <button id="btn-next" class="btn btn-primary">Next ➜</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ─── FOOTER / explanation ─── -->
+  <footer class="card explain-card" id="explanation" style="display:none"></footer>
+</div>
+
+<script src="flowcharts.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
